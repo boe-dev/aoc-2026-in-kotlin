@@ -3,22 +3,21 @@ fun main() {
         return input
             .groupingBy { it }
             .eachCount()
-            .toList()
-            .sortedByDescending { it.second }
+            .entries
+            .sortedByDescending { it.value }
             .take(3)
-            .map { it.first.toInt()}
+            .map { it.key.toInt()}
             .reduce(Int::times)
     }
 
     fun part2(input: List<String>): Int {
         return input
-            .groupingBy { it }
+            .groupingBy { it.toInt() }
             .eachCount()
-            .toList()
-            .sortedBy { it.second }
-            .take(3)
-            .map { it.first.toInt()}
-            .reduce(Int::times)
+            .entries
+            .sortedBy { it.value }
+            // another way for taking the first 3 of the list
+            .let { (a,b,c) -> a.key * b.key * c.key }
     }
 
 
