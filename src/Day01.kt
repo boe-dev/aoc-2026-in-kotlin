@@ -12,10 +12,9 @@ fun main() {
 
     fun part2(input: List<String>): Int {
         return input
-            .groupingBy { it.toInt() }
-            .eachCount()
+            .groupBy { it.toInt() }
             .entries
-            .sortedBy { it.value }
+            .sortedBy { it.value.size }
             // another way for taking the first 3 of the list
             .let { (a,b,c) -> a.key * b.key * c.key }
     }
