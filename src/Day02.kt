@@ -1,47 +1,21 @@
 fun main() {
-
-    val RED = "roygbv"
-    val ORANGE  = "oygbvr"
-    val YELLOW = "ygbvro"
-    val GREEN  = "gbvroy"
-    val BLUE = "bvroyg"
-    val VIOLET = "vroygb"
-
-    fun getPos(color: Char): String {
-        return when(color) {
-            'o' -> ORANGE
-            'y' -> YELLOW
-            'g' -> GREEN
-            'b' -> BLUE
-            'v' -> VIOLET
-            else -> RED
-        }
-    }
-
     fun part1(input: String): Int {
-        var currentPos = 'r'
-        var count = 0
-        for (color in input) {
-            val posString = getPos(currentPos)
-            val colorPos = posString.lastIndexOf(color)
-            count += if (colorPos == 0) {
-                6
-            } else {
-                colorPos
-            }
-            currentPos = color
+        val pattern = "roygbv"
+        var currentPosChar = 'r'
+        return input.sumOf { nextChar ->
+            val currentPos = pattern.lastIndexOf(currentPosChar)
+            val nextPos = pattern.lastIndexOf(nextChar)
+            currentPosChar = nextChar
+            nextPos - currentPos + if (nextPos <= currentPos) 6 else 0
         }
-        return count
     }
 
     fun part2(input: String): Int {
-        var output = input
-        for (color in ORANGE) {
-            output = output.toList().sortedBy { it != color }.joinToString("")
-        }
-        return part1(output)
+        val reorderedString = input.toList().sortedBy { "rvbgyo".indexOf(it) }.joinToString("")
+        return part1(reorderedString)
     }
 
+    fun part2calculation(input: String) = input.length * 6 - 5
 
     // Or read a large test input from the `src/Day01_test.txt` file:
     val testInput = readInput("/input/Day02_test")
