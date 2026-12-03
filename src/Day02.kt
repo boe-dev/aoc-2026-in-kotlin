@@ -19,14 +19,14 @@ fun main() {
 
     // Or read a large test input from the `src/Day01_test.txt` file:
     val testInput = readInput("/input/Day02_test")
-    part1(testInput[0]).println()
-    check(part1(testInput[0]) == 16)
+    part1(testInput.first()).println()
+    check(part1(testInput.first()) == 16)
 
-    part2(testInput[0]).println()
-    check(part2(testInput[0]) == 32)
+    part2(testInput.first()).println()
+    check(part2(testInput.first()) == 32)
 
     // Read the input from the `src/Day02.txt` file.
     val input = readInput("/input/Day02")
-    part1(input[0]).println()
-    part2(input[0]).println()
+    part1(input.first()).println()
+    part2(input.first()).println()
 }
